@@ -12,7 +12,7 @@ PITCH = (
     "Salt & Signal\n"
     "Hook: You are the last lighthouse keeper on a drowned coast, and every night the sea pushes a different wreck into your light.\n"
     "Core loop: In the first 30 seconds you swing the lamp until a drifting wreck swims into its beam, then choose in one tap: haul its cargo aboard, guide its survivors home, or douse the light and let the tide take it.\n"
-    "Why replay: Each night the tide deals a new coast \u2014 new wrecks, new survivors with clashing requests, and a storm clock that tightens differently every night \u2014 so no two keepers end the season with the same lamp, ledger, or conscience.\n"
+    "Why replay: Each night the tide deals a new coast \u2014 new wrecks, new survivors with clashing requests, and a storm clock that runs faster every time you douse the light \u2014 so no two keepers end the season with the same lamp, ledger, or conscience.\n"
 )
 
 
