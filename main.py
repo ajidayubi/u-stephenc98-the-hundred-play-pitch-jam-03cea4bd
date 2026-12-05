@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Salt & Signal: write the four-line game pitch to /output/entry.txt."""
+"""Write the four-line game pitch to /output/entry.txt."""
 import os
 
 PITCH = (
-    "Salt & Signal\n"
-    "You are the last keeper of a lighthouse on a drowned coast, and each night the tide shoves a fresh wreck into your beam.\n"
-    "In the first 30 seconds you swing the lamp until a drifting wreck swims into its light, then tap once to haul its cargo aboard, guide its survivors home, or douse the beam and let the tide take it.\n"
-    "Every night the tide deals a new coast — new wrecks, new survivors with clashing requests, and a storm clock that quickens each time you douse the light — so no two keepers finish the season with the same lamp, ledger, or conscience.\n"
+    "Tidekeeper\n"
+    "You keep the last lamp on a drowned coast, and every night the sea drags a new wreck into your beam.\n"
+    "In your first thirty seconds you swing the light until a wreck drifts into it, then tap once to strip its cargo, bring its survivors ashore, or kill the lamp and leave it to the tide.\n"
+    "Each night deals a different shore, different survivors begging for opposite things, and a storm that bears down harder every time you kill the lamp, so no two keepers end a season with the same light, ledger, or conscience.\n"
 )
 
 
@@ -14,7 +14,7 @@ def main():
     lines = PITCH.splitlines()
     assert len(lines) == 4, "pitch must be exactly four lines"
     assert 1 <= len(PITCH) <= 800, "pitch must be 1-800 characters"
-    assert PITCH.strip(), "pitch must not be only whitespace"
+    assert all(line.strip() for line in lines), "no pitch line may be blank"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(PITCH)
