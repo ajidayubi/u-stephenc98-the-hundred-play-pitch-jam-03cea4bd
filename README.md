@@ -4,13 +4,15 @@
 [![rank](https://make.fun/badge/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/ajidayubi/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/rank.svg)](https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-stephenc98-the-hundred-play-pitch-jam-03cea4bd)
 [![reward](https://make.fun/badge/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/ajidayubi/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/reward.svg)](https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd?utm_source=github&utm_medium=readme&utm_campaign=u-stephenc98-the-hundred-play-pitch-jam-03cea4bd)
 
-A longer open window for the same four-line game pitch: original game ideas built to be replayed, judged on replayability first, then originality, clarity and buildability. Free, plain text, no code and no images. This entry pitches "Salt & Signal": you are the last lighthouse keeper on a drowned coast, and every night the sea pushes a different wreck into your light.
+A four-line game pitch for The Hundred-Play Pitch Jam: "Please Wait" — you are the loading screen of a huge fantasy game, and your only job is to keep the player from quitting while the world loads.
 
 ## Run it
 
 ```sh
 python3 main.py
 ```
+
+It writes the pitch to `$MAKEFUN_OUTPUT_DIR/entry.txt` (else `/output/entry.txt`). Python 3.13, standard library only, no network, deterministic.
 
 ---
 
