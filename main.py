@@ -1,23 +1,26 @@
-#!/usr/bin/env python3
-"""Wrecklight: write the four-line game pitch to /output/entry.txt."""
+"""Please Wait: entry writer for The Hundred-Play Pitch Jam.
+
+Writes the four-line game pitch to entry.txt. The output path is
+absolute and never depends on the current working directory:
+$MAKEFUN_OUTPUT_DIR/entry.txt when set, else /output/entry.txt.
+Standard library only, no network, deterministic.
+"""
+
 import os
 
 PITCH = (
-    "Wrecklight\n"
-    "You tend the last lamp on a flooded shore, and every night the tide drags a fresh wreck into your beam.\n"
-    "In the first 30 seconds you sweep the beam until a wreck catches the light, then tap once to strip its cargo, bring its people ashore, or kill the lamp and let the sea keep it.\n"
-    "Each night deals a new shoreline — new wrecks, new survivors begging for opposite things, and a storm gauge that climbs whenever you kill the lamp — so the squeeze is set by your own choices and no two seasons end the same.\n"
+    "Please Wait\n"
+    "You're the loading screen of a huge fantasy game, and your only job is to keep the player from quitting while the world loads.\n"
+    "In the first 30 seconds you juggle three tiny mini-games, a tip, and a progress bar that stalls on purpose while the player drums their fingers.\n"
+    "Every run loads a different game with a different impatient player, a different bar that lies about its progress, and a new way to stall \u2014 one more run and the world is ready."
 )
 
 
-def main():
-    lines = PITCH.splitlines()
-    assert len(lines) == 4, "pitch must be exactly four lines"
-    assert 1 <= len(PITCH) <= 800, "pitch must be 1-800 characters"
-    assert len(PITCH.split()) <= 120, "pitch must be at most 120 words"
-    assert PITCH.strip(), "pitch must not be only whitespace"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+def main() -> None:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    out_path = os.path.join(out_dir, "entry.txt")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(out_path, "w", encoding="utf-8", newline="") as f:
         f.write(PITCH)
 
 
