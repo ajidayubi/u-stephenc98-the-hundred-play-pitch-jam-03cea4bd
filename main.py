@@ -17,6 +17,14 @@ PITCH = (
 
 
 def main() -> None:
+    # Self-check against the competition gate before writing anything.
+    lines = PITCH.split("\n")
+    if len(lines) != 4:
+        raise ValueError(f"pitch must be exactly 4 lines, got {len(lines)}")
+    if not 1 <= len(PITCH) <= 800:
+        raise ValueError(f"pitch must be 1-800 characters, got {len(PITCH)}")
+    if len(PITCH.split()) > 120:
+        raise ValueError("pitch must be at most 120 words")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     out_path = os.path.join(out_dir, "entry.txt")
     os.makedirs(out_dir, exist_ok=True)
